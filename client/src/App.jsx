@@ -82,7 +82,7 @@ export default function App() {
           <Heading ml="രജിസ്ട്രേഷൻ" en="Register" />
           <Reveal><RegisterForm /></Reveal>
           <ul className="notes">
-            <li>സ്ത്രീകൾക്ക് പ്രത്യേക സൗകര്യം ഉണ്ടായിരിക്കുന്നതാണ്<small>Separate facility for women</small></li>
+            <li>അന്നദാനവും സ്ത്രീകൾക്ക് പ്രത്യേക സ്ഥല സൗകര്യവും ഉണ്ടായിരിക്കുന്നതാണ്.<small>Free food distribution (Annadanam) and a separate facility for women will be available.</small></li>
             <li>വാഹന സൗകര്യം ഉണ്ടായിരിക്കുന്നതാണ്<small>Vehicle facility available</small></li>
           </ul>
         </section>

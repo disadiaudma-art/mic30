@@ -13,7 +13,10 @@ button:disabled { opacity:.55; cursor:default; }
 :focus-visible { outline:3px solid var(--navy); outline-offset:2px; }
 
 .progress { position:fixed; inset:0 0 auto 0; height:5px; background:linear-gradient(90deg,var(--green),var(--red)); transform-origin:left; z-index:20; }
-.fab { position:fixed; right:16px; bottom:16px; z-index:10; background:var(--red); color:#fff; padding:.7rem 1.2rem; border-radius:99px; font-weight:800; text-decoration:none; box-shadow:0 8px 24px #9e0f1255; }
+.fab { position:fixed; display:flex; align-items:center; justify-content:center; text-align:center; right:24px; bottom:24px; z-index:10; min-height:48px; background:var(--red); color:#fff; padding:.7rem 1.2rem; border-radius:99px; font-weight:800; text-decoration:none; box-shadow:0 8px 24px #9e0f1255; font-size:1rem; }
+@media (max-width:599px) {
+  .fab { left:16px; right:16px; bottom:max(16px, env(safe-area-inset-bottom)); min-height:60px; padding:.8rem 1rem; font-size:1.2rem; }
+}
 
 .hero { min-height:100svh; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1.4rem; text-align:center; padding:clamp(90px,16vw,170px) 16px 48px; position:relative; }
 /* shows only the leaf part of the crop */
