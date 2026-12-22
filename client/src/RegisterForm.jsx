@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { PLACE_SUGGESTIONS } from './content.js';
+import { apiUrl } from './api.js';
 
 const empty = { name: '', place: '', count: 1, phone: '', transport: false };
 
@@ -28,7 +29,7 @@ export default function RegisterForm() {
     e.preventDefault();
     setBusy(true); setError(null); setErrors({});
     try {
-      const res = await fetch('/api/register', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(form) });
+      const res = await fetch(apiUrl('/api/register'), { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(form) });
       const data = await res.json();
       if (res.ok) { setDone(data); setForm(empty); }
       else { setErrors(data.errors ?? {}); setError(data.error ?? null); }

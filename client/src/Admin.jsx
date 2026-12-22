@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { apiUrl } from './api.js';
 
 const read = (store, key) => { try { return window[store].getItem(key) ?? ''; } catch { return ''; } };
 const write = (store, key, v) => { try { window[store].setItem(key, v); } catch { /* storage blocked */ } };
@@ -30,7 +31,7 @@ export default function Admin() {
 
   const load = useCallback(async (k) => {
     try {
-      const res = await fetch('/api/admin/registrations', { headers: { 'x-admin-key': k } });
+      const res = await fetch(apiUrl('/api/admin/registrations'), { headers: { 'x-admin-key': k } });
       if (!res.ok) {
         if (res.status === 401) setRows(null);
         const data = await res.json().catch(() => ({}));
@@ -63,7 +64,7 @@ export default function Admin() {
 
   async function remove(r) {
     if (!confirm(`Delete the registration of ${r.name} (${r.count})?`)) return;
-    const res = await fetch(`/api/admin/registrations/${r._id}`, { method: 'DELETE', headers: { 'x-admin-key': key } });
+    const res = await fetch(apiUrl(`/api/admin/registrations/${r._id}`), { method: 'DELETE', headers: { 'x-admin-key': key } });
     if (!res.ok) return setError('Could not delete');
     load(key);
   }

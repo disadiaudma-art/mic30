@@ -1,4 +1,5 @@
 import express from 'express';
+import cors from 'cors';
 import helmet from 'helmet';
 import { rateLimit } from 'express-rate-limit';
 import mongoose from 'mongoose';
@@ -13,6 +14,7 @@ const hash = (s) => crypto.createHash('sha256').update(s).digest();
 export function createApp({ Registration, adminKey, closesAt, trustProxy = 0, distDir }) {
   const app = express();
   app.set('trust proxy', trustProxy);
+  app.use(cors());
   app.use(helmet({ contentSecurityPolicy: { directives: { upgradeInsecureRequests: null } } }));
   app.use(express.json({ limit: '10kb' }));
 
